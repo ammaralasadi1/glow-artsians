@@ -12,7 +12,8 @@ export async function createLayoutRenderer() {
       contactHref: isHoliday ? '/contact/holiday-lighting' : '/contact/landscape-lighting',
       contactLabel: isHoliday ? 'Holiday Consultation' : 'Landscape Lighting Consultation',
       headerCta: isContact ? 'Contact' : isService ? 'Request an Estimate' : 'Design Consultation',
-      footerConsultations: isHoliday || ['contact', 'privacy-policy', 'thank-you'].includes(name) ? '' : '<div class="site-footer-ctas" aria-label="Request a design consultation"><a class="site-cta" href="/contact/landscape-lighting">Plan your landscape lighting</a><a class="site-cta site-cta-secondary" href="/contact/holiday-lighting">Holiday lighting consultation</a></div>',
+      // Every other page closes with its own consultation section.
+      footerConsultations: name !== 'our-story' ? '' : '<div class="site-footer-ctas" aria-label="Request a design consultation"><a class="site-cta" href="/contact/landscape-lighting">Plan your landscape lighting</a><a class="site-cta site-cta-secondary" href="/contact/holiday-lighting">Holiday lighting consultation</a></div>',
       year: String(new Date().getFullYear()),
     };
     for (const [slot, template] of templates) {

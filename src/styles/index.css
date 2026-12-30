@@ -427,6 +427,8 @@
         transition: opacity 0.5s ease;
       }
       .slider-instruction span {
+        display: inline-block;
+        white-space: nowrap;
         background: rgba(12, 12, 12, 0.8);
         backdrop-filter: blur(4px);
         color: #d4af37;
